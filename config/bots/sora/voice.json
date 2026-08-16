@@ -1,0 +1,12 @@
+{
+  "openclaw": {
+    "provider": "openai",
+    "speakerVoice": "onyx",
+    "mode": "stt-tts"
+  },
+  "hermes": {
+    "provider": "edge",
+    "speakerVoice": "ja-JP-KeitaNeural",
+    "mode": "stt-tts"
+  }
+}

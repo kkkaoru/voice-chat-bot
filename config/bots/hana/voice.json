@@ -1,0 +1,12 @@
+{
+  "openclaw": {
+    "provider": "fish-audio",
+    "speakerVoice": "3dac2f5a837d43458d87918ef24b344d",
+    "mode": "stt-tts"
+  },
+  "hermes": {
+    "provider": "edge",
+    "speakerVoice": "ja-JP-NanamiNeural",
+    "mode": "stt-tts"
+  }
+}

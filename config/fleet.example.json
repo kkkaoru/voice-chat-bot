@@ -1,0 +1,25 @@
+{
+  "allowlist": {
+    "guildIds": [],
+    "userIds": []
+  },
+  "rooms": [],
+  "bots": [
+    {
+      "id": "hana",
+      "workspace": "config/bots/hana",
+      "stacks": {
+        "openclaw": {
+          "accountId": "hana",
+          "tokenEnv": "DISCORD_BOT_TOKEN_OPENCLAW_HANA",
+          "applicationIdEnv": "DISCORD_APPLICATION_ID_OPENCLAW_HANA"
+        },
+        "hermes": {
+          "accountId": "hana",
+          "tokenEnv": "DISCORD_BOT_TOKEN_HERMES_HANA",
+          "applicationIdEnv": "DISCORD_APPLICATION_ID_HERMES_HANA"
+        }
+      }
+    }
+  ]
+}
