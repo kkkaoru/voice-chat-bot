@@ -1,0 +1,43 @@
+name: voice-chat-bot-openclaw
+
+services:
+  openclaw-gateway:
+    image: ${OPENCLAW_IMAGE:-ghcr.io/openclaw/openclaw:latest}
+    restart: "no"
+    init: true
+    cap_drop:
+      - NET_RAW
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      HOME: /home/node
+      OPENCLAW_HOME: /home/node
+      OPENCLAW_STATE_DIR: /home/node/.openclaw
+      OPENCLAW_CONFIG_PATH: /home/node/.openclaw/openclaw.json
+      OPENCLAW_CONFIG_DIR: /home/node/.openclaw
+      OPENCLAW_WORKSPACE_DIR: /home/node/.openclaw/workspace
+      TZ: ${OPENCLAW_TZ:-UTC}
+    ports:
+      - "127.0.0.1:18789:18789"
+    volumes:
+      - ./runtime/openclaw.json:/home/node/.openclaw/openclaw.json:ro
+      - openclaw-state:/home/node/.openclaw/agents
+      - ../config/bots/hana:/home/node/.openclaw/workspace/hana
+      - ../config/bots/sora:/home/node/.openclaw/workspace/sora
+    command:
+      - node
+      - dist/index.js
+      - gateway
+      - --bind
+      - loopback
+      - --port
+      - "18789"
+
+volumes:
+  openclaw-state:

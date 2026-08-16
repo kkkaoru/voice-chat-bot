@@ -1,0 +1,14 @@
+#cloud-config
+# Oracle Cloud Always Free ARM or Hetzner CX22 user-data.
+# Does not create the cloud account. Bind bots to loopback after clone.
+
+package_update: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - git
+  - curl
+
+runcmd:
+  - systemctl enable --now docker
+  - usermod -aG docker ubuntu || usermod -aG docker debian || true

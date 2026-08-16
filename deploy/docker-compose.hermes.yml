@@ -1,0 +1,66 @@
+name: voice-chat-bot-hermes
+
+services:
+  hermes-hana:
+    image: ${HERMES_IMAGE:-nousresearch/hermes-agent:latest}
+    restart: "no"
+    init: true
+    cap_drop:
+      - NET_RAW
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: ./runtime/hermes/hana/.env
+        required: false
+      - path: ../.env
+        required: false
+    environment:
+      TZ: ${OPENCLAW_TZ:-UTC}
+    ports:
+      - "127.0.0.1:8642:8642"
+    volumes:
+      - hermes-hana-data:/opt/data
+      - ./runtime/hermes/hana/config.yaml:/opt/data/config.yaml:ro
+      - ../config/bots/hana/IDENTITY.md:/opt/data/IDENTITY.md
+      - ../config/bots/hana/SOUL.md:/opt/data/SOUL.md
+      - ../config/bots/hana/MEMORY.md:/opt/data/MEMORY.md
+      - ../config/bots/hana/AGENTS.md:/opt/data/AGENTS.md
+      - ../config/bots/hana/memory:/opt/data/memory
+    command: ["gateway", "run"]
+
+  hermes-sora:
+    image: ${HERMES_IMAGE:-nousresearch/hermes-agent:latest}
+    restart: "no"
+    init: true
+    cap_drop:
+      - NET_RAW
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: ./runtime/hermes/sora/.env
+        required: false
+      - path: ../.env
+        required: false
+    environment:
+      TZ: ${OPENCLAW_TZ:-UTC}
+    ports:
+      - "127.0.0.1:8643:8642"
+    volumes:
+      - hermes-sora-data:/opt/data
+      - ./runtime/hermes/sora/config.yaml:/opt/data/config.yaml:ro
+      - ../config/bots/sora/IDENTITY.md:/opt/data/IDENTITY.md
+      - ../config/bots/sora/SOUL.md:/opt/data/SOUL.md
+      - ../config/bots/sora/MEMORY.md:/opt/data/MEMORY.md
+      - ../config/bots/sora/AGENTS.md:/opt/data/AGENTS.md
+      - ../config/bots/sora/memory:/opt/data/memory
+    command: ["gateway", "run"]
+
+volumes:
+  hermes-hana-data:
+  hermes-sora-data:

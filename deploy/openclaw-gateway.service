@@ -1,0 +1,29 @@
+[Unit]
+Description=OpenClaw Discord voice gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=openclaw
+Group=openclaw
+WorkingDirectory=/opt/voice-chat-bot
+Environment=HOME=/home/openclaw
+Environment=OPENCLAW_HOME=/home/openclaw
+Environment=OPENCLAW_STATE_DIR=/home/openclaw/.openclaw
+Environment=OPENCLAW_CONFIG_PATH=/home/openclaw/.openclaw/openclaw.json
+Environment=OPENCLAW_CONFIG_DIR=/home/openclaw/.openclaw
+Environment=OPENCLAW_WORKSPACE_DIR=/home/openclaw/.openclaw/workspace
+Environment=OPENCLAW_NO_RESPAWN=1
+Environment=NODE_COMPILE_CACHE=/var/tmp/openclaw-compile-cache
+EnvironmentFile=-/opt/voice-chat-bot/.env
+ExecStart=/usr/bin/openclaw gateway --bind loopback --port 18789
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=90
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
