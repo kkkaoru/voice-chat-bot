@@ -70,6 +70,17 @@ web_modules/
 .env.*
 !.env.example
 
+# Local Discord user/guild allowlist (copy from config/fleet.example.json)
+config/fleet.json
+
+# Generated gateway runtime (tokens may land here)
+deploy/runtime/
+
+# Scratch notes and direnv cache
+.tmp.md
+.direnv/
+
+
 # parcel-bundler cache (https://parceljs.org/)
 .cache
 .parcel-cache
