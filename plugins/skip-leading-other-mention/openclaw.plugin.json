@@ -1,0 +1,32 @@
+{
+  "id": "skip-leading-other-mention",
+  "name": "Skip leading other-user mentions",
+  "description": "In no-mention Discord rooms, drop turns that start with a mention of a user who is not the bot. Mid-body mentions still run.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "botUserIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "botNames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "channelIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
