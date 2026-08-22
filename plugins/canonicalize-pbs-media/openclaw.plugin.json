@@ -1,0 +1,13 @@
+{
+  "id": "canonicalize-pbs-media",
+  "name": "Canonicalize pbs.twimg.com media URLs",
+  "description": "Rewrite pbs.twimg.com media URLs in tool arguments to the query form that fetches, before image, view_image, or web_fetch runs.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

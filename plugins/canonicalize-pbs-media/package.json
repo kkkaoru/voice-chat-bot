@@ -1,0 +1,6 @@
+{
+  "name": "canonicalize-pbs-media",
+  "private": true,
+  "type": "module",
+  "main": "index.ts"
+}
