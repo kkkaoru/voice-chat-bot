@@ -1,0 +1,29 @@
+{
+  "id": "rewrite-outbound-mentions",
+  "name": "Rewrite outbound Discord mentions",
+  "description": "Rewrite known @username, @display, @nick, and mentionAliases handles to Discord user mentions before send. Cache member ids and names only.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "cachePath": {
+        "type": "string"
+      },
+      "guildIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "aliases": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

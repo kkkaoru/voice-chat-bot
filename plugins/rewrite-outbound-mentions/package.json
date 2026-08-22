@@ -1,0 +1,6 @@
+{
+  "name": "rewrite-outbound-mentions",
+  "private": true,
+  "type": "module",
+  "main": "index.ts"
+}
