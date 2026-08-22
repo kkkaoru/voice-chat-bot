@@ -1,0 +1,13 @@
+{
+  "id": "reply-source-message",
+  "name": "Inject Discord reply source",
+  "description": "When the current Discord message is a reply, fetch the original message and inject its content, attachments, and embeds into the model prompt.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

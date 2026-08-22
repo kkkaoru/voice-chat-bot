@@ -1,0 +1,6 @@
+{
+  "name": "reply-source-message",
+  "private": true,
+  "type": "module",
+  "main": "index.ts"
+}
