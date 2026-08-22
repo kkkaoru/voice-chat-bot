@@ -1,0 +1,23 @@
+{
+  "id": "expand-custom-emoji",
+  "name": "Expand Discord custom emoji",
+  "description": "Describe inbound Discord custom emoji from CDN images, cache name plus image hash only, and expose sendable guild emoji markup.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "cachePath": {
+        "type": "string"
+      },
+      "guildIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
