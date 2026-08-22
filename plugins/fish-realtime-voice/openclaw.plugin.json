@@ -1,0 +1,13 @@
+{
+  "id": "fish-realtime-voice",
+  "name": "Fish Audio realtime voice",
+  "description": "Registers a Fish Audio realtime STT and TTS bridge so Discord agent-proxy can keep Ollama as the brain.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
