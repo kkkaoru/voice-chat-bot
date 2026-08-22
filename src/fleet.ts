@@ -18,10 +18,15 @@ interface DiscordRoom {
   requireMention: boolean;
 }
 
+interface MentionAliases {
+  [handle: string]: string;
+}
+
 interface FleetFile {
   allowlist: Allowlist;
   rooms: DiscordRoom[];
   voiceSessionTarget?: string;
+  mentionAliases?: MentionAliases;
   bots: BotEntryConfig[];
 }
 
@@ -29,6 +34,7 @@ interface LoadedFleet {
   allowlist: Allowlist;
   rooms: DiscordRoom[];
   voiceSessionTarget?: string;
+  mentionAliases?: MentionAliases;
   commands: VoiceCommandMapping[];
   bots: BotProfile[];
 }
@@ -48,8 +54,9 @@ const IDENTITY_FILE: string = "IDENTITY.md";
 const SOUL_FILE: string = "SOUL.md";
 const MEMORY_FILE: string = "MEMORY.md";
 const VOICE_FILE: string = "voice.json";
+const MENTION_AT_PREFIX: string = "@";
 
-export type { DiscordRoom, FileReader, FleetFile, LoadFleetInput, LoadedFleet };
+export type { DiscordRoom, FileReader, FleetFile, LoadFleetInput, LoadedFleet, MentionAliases };
 
 export function parseFleetFile(text: string): FleetFile {
   const parsed: unknown = JSON.parse(text);
@@ -77,6 +84,7 @@ export function parseFleetFile(text: string): FleetFile {
     },
     rooms: parseRooms(parsed["rooms"]),
     ...voiceSessionTargetFields(parsed["voiceSessionTarget"]),
+    ...mentionAliasesFields(parsed["mentionAliases"]),
     bots,
   };
 }
@@ -87,6 +95,7 @@ export function loadFleet(input: LoadFleetInput): LoadedFleet {
     allowlist: fleet.allowlist,
     rooms: fleet.rooms,
     ...voiceSessionTargetFields(fleet.voiceSessionTarget),
+    ...mentionAliasesFields(fleet.mentionAliases),
     commands: listVoiceCommandMappings(),
     bots: fleet.bots.map((entry: BotEntryConfig) =>
       parseBotProfile(entry, {
@@ -139,6 +148,40 @@ function voiceSessionTargetFields(
 ): { voiceSessionTarget: string } | Record<string, never> {
   const target: string | undefined = parseOptionalVoiceSessionTarget(value);
   return target === undefined ? {} : { voiceSessionTarget: target };
+}
+
+function mentionAliasesFields(
+  value: unknown,
+): { mentionAliases: MentionAliases } | Record<string, never> {
+  const aliases: MentionAliases | undefined = parseOptionalMentionAliases(value);
+  return aliases === undefined ? {} : { mentionAliases: aliases };
+}
+
+function parseOptionalMentionAliases(value: unknown): MentionAliases | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+  if (!isRecord(value)) {
+    throw new Error("fleet.json mentionAliases must be an object");
+  }
+  return Object.fromEntries(
+    Object.entries(value).map((entry: [string, unknown]) => parseMentionAlias(entry)),
+  );
+}
+
+function parseMentionAlias(entry: [string, unknown]): [string, string] {
+  const handle: string = entry[0];
+  const userId: unknown = entry[1];
+  if (handle.length === 0) {
+    throw new Error("fleet.json mentionAliases handle must be a non-empty string");
+  }
+  if (handle.startsWith(MENTION_AT_PREFIX)) {
+    throw new Error("fleet.json mentionAliases handle must not start with @");
+  }
+  if (typeof userId !== "string" || userId.length === 0) {
+    throw new Error(`fleet.json mentionAliases.${handle} must be a non-empty string`);
+  }
+  return [handle, userId];
 }
 
 function parseBotEntry(entry: unknown, index: number): BotEntryConfig {

@@ -4,6 +4,9 @@
     "userIds": []
   },
   "rooms": [],
+  "mentionAliases": {
+    "OtherUser": "111111111111111111"
+  },
   "bots": [
     {
       "id": "hana",
