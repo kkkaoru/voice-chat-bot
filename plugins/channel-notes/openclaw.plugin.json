@@ -1,0 +1,17 @@
+{
+  "id": "channel-notes",
+  "name": "Channel and forum notes",
+  "description": "Automatically record short per-channel and per-forum talk notes, and inject them only when looking up another room.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "notesPath": {
+        "type": "string"
+      }
+    }
+  }
+}

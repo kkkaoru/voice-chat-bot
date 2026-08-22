@@ -1,0 +1,6 @@
+{
+  "name": "channel-notes",
+  "private": true,
+  "type": "module",
+  "main": "index.ts"
+}
