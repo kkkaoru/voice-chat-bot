@@ -1,0 +1,6 @@
+{
+  "name": "strip-fish-text-tags",
+  "private": true,
+  "type": "module",
+  "main": "index.ts"
+}

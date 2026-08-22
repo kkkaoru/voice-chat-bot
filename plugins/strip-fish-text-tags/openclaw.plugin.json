@@ -1,0 +1,13 @@
+{
+  "id": "strip-fish-text-tags",
+  "name": "Strip Fish emotion tags from Discord text",
+  "description": "Remove Fish S2 emotion tags from visible Discord text replies.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
