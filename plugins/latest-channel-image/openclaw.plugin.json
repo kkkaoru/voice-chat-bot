@@ -1,0 +1,17 @@
+{
+  "id": "latest-channel-image",
+  "name": "Resolve the current Discord image",
+  "description": "On image follow-ups, look up the latest Discord attachment in the channel, cache descriptions by image hash, and inject that current image instead of leftover session descriptions.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "cachePath": {
+        "type": "string"
+      }
+    }
+  }
+}
