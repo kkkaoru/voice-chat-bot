@@ -78,6 +78,8 @@ chmod 640 .env
 
 bun install --frozen-lockfile
 OPENCLAW_WORKSPACE_PREFIX=${WORKSPACE_PREFIX} bun src/main.ts prepare
+bun src/patch-discord-stt-tts-barge-in.ts /home/openclaw/.openclaw/npm
+bun src/patch-discord-stt-tts-barge-in.ts /usr/lib/node_modules/openclaw
 
 install -d -m 0755 "${WORKSPACE_PREFIX}"
 cp -a config/bots/hana "${WORKSPACE_PREFIX}/"
@@ -88,9 +90,12 @@ chown -R openclaw:openclaw "${OPENCLAW_HOME}"
 
 if [ -f "${SERVICE_SRC}" ]; then
   install -m 0644 "${SERVICE_SRC}" /etc/systemd/system/openclaw-gateway.service
+  install -m 0644 "${REPO_ROOT}/deploy/openclaw-voice-join-brief.service" /etc/systemd/system/openclaw-voice-join-brief.service
   systemctl daemon-reload
   systemctl enable openclaw-gateway.service
+  systemctl enable openclaw-voice-join-brief.service
   systemctl restart openclaw-gateway.service
+  systemctl restart openclaw-voice-join-brief.service
   systemctl --no-pager --full status openclaw-gateway.service
 fi
 

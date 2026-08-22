@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenClaw voice join token check and history brief
+After=openclaw-gateway.service
+Requires=openclaw-gateway.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/voice-chat-bot
+Environment=HOME=/home/openclaw
+Environment=OPENCLAW_CONFIG_PATH=/home/openclaw/.openclaw/openclaw.json
+EnvironmentFile=-/opt/voice-chat-bot/.env
+ExecStart=/usr/local/bin/bun /opt/voice-chat-bot/src/voice-join-watch.ts watch
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
