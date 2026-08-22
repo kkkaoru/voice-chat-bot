@@ -14,6 +14,22 @@ OpenClaw と Hermes Agent の **両方** を、別プロセスとしてデプロ
 
 このリポジトリのポリシー層は `/join` `/leave` を上の native コマンドへマップします。
 
+## 競馬イベント登録
+
+ユーザーは Discord で次を実行できます。日付は JST の当日以降、主催は
+`JRA` / `NAR` / `Banei` のいずれかが必須です。レース番号は任意で、未指定なら
+その主催の全レース、指定時は複数をカンマ区切りにします。
+
+```text
+/race-event 2026-08-23 JRA
+/race-event 2026-08-23 NAR 1,5,12
+/race-event 2026-08-23 Banei 10,11,12
+```
+
+ボットには `register_race_events` ツールが提供されます。PC-KEIBA MCP の開催情報を
+プラグイン内で処理して Discord Scheduled Event を直接作るため、大量のレース JSON を
+通常会話のコンテキストへ入れません。同じイベントは再作成せずスキップします。
+
 ## 起動（トークン前でもプロセスは待ち状態で生きる）
 
 ```sh
@@ -27,7 +43,7 @@ bun src/main.ts serve
 
 ```sh
 cp .env.example .env
-# Discord / API キーは docs/HUMAN-PERMISSIONS.md
+# Discord / API キーは .env.example
 ./scripts/start-openclaw.sh
 ./scripts/start-hermes.sh
 # または両方
@@ -43,6 +59,6 @@ cp .env.example .env
 
 許可リストは `config/fleet.json` の `allowlist`。空なら誰の発話も処理しません。
 
-詳細: [docs/STACK.md](docs/STACK.md) / [docs/HUMAN-PERMISSIONS.md](docs/HUMAN-PERMISSIONS.md) / [docs/CLOUD.md](docs/CLOUD.md)
+詳細: [docs/STACK.md](docs/STACK.md) / [docs/CLOUD.md](docs/CLOUD.md)
 
 本番はクラウドのみ。運用しやすい方を選ぶと **WebARENA Indigo 4GB（月額上限 1,630円）**。セットアップはエージェントが SSH で行う。 [docs/CLOUD.md](docs/CLOUD.md)。
