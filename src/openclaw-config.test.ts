@@ -3,7 +3,7 @@
 import type { LoadedFleet } from "./fleet.ts";
 import { loadFleetFromDisk } from "./load-disk.ts";
 import type { OpenClawConfig } from "./openclaw-config.ts";
-import { renderOpenClawConfig } from "./openclaw-config.ts";
+import { PC_KEIBA_MCP_URL, renderOpenClawConfig } from "./openclaw-config.ts";
 import type { RepoPaths } from "./paths.ts";
 import { resolveRepoPaths } from "./paths.ts";
 
@@ -24,7 +24,7 @@ test("renders keyed agents.entries from the shipped Hana fleet", () => {
     },
   });
   expect(rendered.mcp.servers["pc-keiba"]).toStrictEqual({
-    url: "https://pc-keiba-viewer.kkk4oru.com/mcp",
+    url: PC_KEIBA_MCP_URL,
     transport: "streamable-http",
     enabled: true,
     auth: "oauth",
@@ -288,7 +288,7 @@ test("renders keyed agents.entries from the shipped Hana fleet", () => {
       defaultGuildId: "unset",
       discordTokenEnv: "DISCORD_BOT_TOKEN_OPENCLAW_HANA",
       mcpServerName: "pc-keiba",
-      mcpUrl: "https://pc-keiba-viewer.kkk4oru.com/mcp",
+      mcpUrl: PC_KEIBA_MCP_URL,
       oauthStateDb: "/home/node/.openclaw/state/openclaw.sqlite",
     },
   });
