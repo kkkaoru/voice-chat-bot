@@ -1,0 +1,6 @@
+{
+  "name": "expand-x-status",
+  "private": true,
+  "type": "module",
+  "main": "index.ts"
+}

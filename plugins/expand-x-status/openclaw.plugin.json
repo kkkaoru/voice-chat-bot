@@ -1,0 +1,13 @@
+{
+  "id": "expand-x-status",
+  "name": "Expand X status URLs",
+  "description": "Fetch x.com and twitter.com status URLs from Discord text and expose post text plus image URLs to the agent.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
