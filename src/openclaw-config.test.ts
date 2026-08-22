@@ -23,6 +23,15 @@ test("renders keyed agents.entries from the shipped Hana fleet", () => {
       DISCORD_BOT_TOKEN_OPENCLAW_HANA: "openclaw-hana",
     },
   });
+  expect(rendered.mcp.servers["pc-keiba"]).toStrictEqual({
+    url: "https://pc-keiba-viewer.kkk4oru.com/mcp",
+    transport: "streamable-http",
+    enabled: true,
+    auth: "oauth",
+    oauth: { scope: "mcp" },
+    connectionTimeoutMs: 5_000,
+    requestTimeoutMs: 20_000,
+  });
   expect(rendered.channels.discord.enabled).toBe(true);
   expect(rendered.channels.discord.voice.enabled).toBe(true);
   expect(rendered.channels.discord.voice.mode).toBe("stt-tts");
@@ -78,6 +87,7 @@ test("renders keyed agents.entries from the shipped Hana fleet", () => {
     "exec",
     "process",
     "tts",
+    "register_race_events",
   ]);
   expect("allow" in rendered.tools).toBe(false);
   expect(rendered.tools.web).toStrictEqual({
@@ -155,6 +165,7 @@ test("renders keyed agents.entries from the shipped Hana fleet", () => {
     "latest-channel-image",
     "reply-source-message",
     "fish-realtime-voice",
+    "race-events",
   ]);
   expect(rendered.plugins.entries.ollama).toStrictEqual({
     enabled: true,
@@ -181,6 +192,7 @@ test("renders keyed agents.entries from the shipped Hana fleet", () => {
     "/opt/voice-chat-bot/plugins/latest-channel-image",
     "/opt/voice-chat-bot/plugins/reply-source-message",
     "/opt/voice-chat-bot/plugins/fish-realtime-voice",
+    "/opt/voice-chat-bot/plugins/race-events",
   ]);
   expect(rendered.plugins.entries["strip-fish-text-tags"]?.enabled).toBe(true);
   expect(rendered.plugins.entries["expand-x-status"]).toStrictEqual({
@@ -269,6 +281,16 @@ test("renders keyed agents.entries from the shipped Hana fleet", () => {
   });
   expect(rendered.plugins.entries["fish-realtime-voice"]).toStrictEqual({
     enabled: true,
+  });
+  expect(rendered.plugins.entries["race-events"]).toStrictEqual({
+    enabled: true,
+    config: {
+      defaultGuildId: "unset",
+      discordTokenEnv: "DISCORD_BOT_TOKEN_OPENCLAW_HANA",
+      mcpServerName: "pc-keiba",
+      mcpUrl: "https://pc-keiba-viewer.kkk4oru.com/mcp",
+      oauthStateDb: "/home/node/.openclaw/state/openclaw.sqlite",
+    },
   });
   expect(rendered.agents.defaults.typingMode).toBe("message");
   expect(rendered.logging.level).toBe("debug");
@@ -412,6 +434,7 @@ test("lets Hana use Discord, weather, search, and exec without file tools", () =
     "exec",
     "process",
     "tts",
+    "register_race_events",
   ]);
   expect("allow" in rendered.tools).toBe(false);
   expect(rendered.tools.web).toStrictEqual({

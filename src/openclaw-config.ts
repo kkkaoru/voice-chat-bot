@@ -433,6 +433,19 @@ interface OpenClawXaiPluginEntry {
   config: OpenClawXaiPluginConfig;
 }
 
+interface OpenClawRaceEventsPluginConfig {
+  defaultGuildId: string;
+  discordTokenEnv: string;
+  mcpServerName: string;
+  mcpUrl: string;
+  oauthStateDb: string;
+}
+
+interface OpenClawRaceEventsPluginEntry {
+  enabled: boolean;
+  config: OpenClawRaceEventsPluginConfig;
+}
+
 interface OpenClawPluginEntries {
   groq: OpenClawPluginEntry;
   "fish-audio": OpenClawPluginEntry;
@@ -449,6 +462,7 @@ interface OpenClawPluginEntries {
   "latest-channel-image": OpenClawLatestImagePluginEntry;
   "reply-source-message": OpenClawReplySourcePluginEntry;
   "fish-realtime-voice": OpenClawPluginEntry;
+  "race-events": OpenClawRaceEventsPluginEntry;
 }
 
 interface OpenClawPluginsLoad {
@@ -471,6 +485,24 @@ interface OpenClawMemory {
   };
 }
 
+interface OpenClawMcpOauth {
+  scope: string;
+}
+
+interface OpenClawMcpServer {
+  url: string;
+  transport: string;
+  enabled: boolean;
+  auth: string;
+  oauth: OpenClawMcpOauth;
+  connectionTimeoutMs: number;
+  requestTimeoutMs: number;
+}
+
+interface OpenClawMcp {
+  servers: Record<string, OpenClawMcpServer>;
+}
+
 interface OpenClawConfig {
   gateway: {
     mode: string;
@@ -480,6 +512,7 @@ interface OpenClawConfig {
     };
   };
   logging: OpenClawLogging;
+  mcp: OpenClawMcp;
   plugins: OpenClawPlugins;
   commands: OpenClawCommands;
   memory: OpenClawMemory;
@@ -529,6 +562,13 @@ const SECRET_PROVIDER: string = "default";
 const GATEWAY_MODE: string = "local";
 const GATEWAY_BIND: string = "loopback";
 const GATEWAY_AUTH_NONE: string = "none";
+const PC_KEIBA_MCP_SERVER: string = "pc-keiba";
+const PC_KEIBA_MCP_URL: string = "https://pc-keiba-viewer.kkk4oru.com/mcp";
+const MCP_TRANSPORT_STREAMABLE_HTTP: string = "streamable-http";
+const MCP_AUTH_OAUTH: string = "oauth";
+const PC_KEIBA_MCP_SCOPE: string = "mcp";
+const MCP_CONNECTION_TIMEOUT_MS: number = 5_000;
+const MCP_REQUEST_TIMEOUT_MS: number = 20_000;
 const DISCORD_CHANNEL: string = "discord";
 const GROUP_POLICY: string = "allowlist";
 const DM_POLICY: string = "allowlist";
@@ -584,6 +624,7 @@ const ALLOWED_TOOLS: string[] = [
   "exec",
   "process",
   "tts",
+  "register_race_events",
 ];
 const DISCORD_ACTION_ENABLED: boolean = true;
 const DISCORD_ACTIONS: OpenClawDiscordActions = {
@@ -660,6 +701,9 @@ const REPLY_SOURCE_PLUGIN_PATH: string = "/opt/voice-chat-bot/plugins/reply-sour
 const REPLY_SOURCE_HOOK_TIMEOUT_MS: number = 30_000;
 const FISH_REALTIME_PLUGIN: string = "fish-realtime-voice";
 const FISH_REALTIME_PLUGIN_PATH: string = "/opt/voice-chat-bot/plugins/fish-realtime-voice";
+const RACE_EVENTS_PLUGIN: string = "race-events";
+const RACE_EVENTS_PLUGIN_PATH: string = "/opt/voice-chat-bot/plugins/race-events";
+const PC_KEIBA_OAUTH_DB_NAME: string = "state/openclaw.sqlite";
 const VOICE_STT_TTS_MODE: string = "stt-tts";
 const PROMPT_HOOKS_ENABLED: boolean = true;
 const PROMPT_INJECTION_DISABLED: boolean = false;
@@ -680,6 +724,7 @@ const PLUGIN_ALLOW: string[] = [
   LATEST_IMAGE_PLUGIN,
   REPLY_SOURCE_PLUGIN,
   FISH_REALTIME_PLUGIN,
+  RACE_EVENTS_PLUGIN,
 ];
 const GROQ_STT_LANGUAGE: string = "ja";
 const GROQ_STT_TIMEOUT_SECONDS: number = 20;
@@ -767,6 +812,21 @@ export function renderOpenClawConfig(input: RenderOpenClawInput): OpenClawConfig
       level: LOG_LEVEL_DEBUG,
       consoleLevel: LOG_LEVEL_DEBUG,
     },
+    mcp: {
+      servers: {
+        [PC_KEIBA_MCP_SERVER]: {
+          url: PC_KEIBA_MCP_URL,
+          transport: MCP_TRANSPORT_STREAMABLE_HTTP,
+          enabled: true,
+          auth: MCP_AUTH_OAUTH,
+          oauth: {
+            scope: PC_KEIBA_MCP_SCOPE,
+          },
+          connectionTimeoutMs: MCP_CONNECTION_TIMEOUT_MS,
+          requestTimeoutMs: MCP_REQUEST_TIMEOUT_MS,
+        },
+      },
+    },
     plugins: {
       allow: PLUGIN_ALLOW,
       load: {
@@ -781,6 +841,7 @@ export function renderOpenClawConfig(input: RenderOpenClawInput): OpenClawConfig
           LATEST_IMAGE_PLUGIN_PATH,
           REPLY_SOURCE_PLUGIN_PATH,
           FISH_REALTIME_PLUGIN_PATH,
+          RACE_EVENTS_PLUGIN_PATH,
         ],
       },
       entries: {
@@ -851,6 +912,10 @@ export function renderOpenClawConfig(input: RenderOpenClawInput): OpenClawConfig
           config: latestImageConfig(),
         },
         "fish-realtime-voice": { enabled: true },
+        "race-events": {
+          enabled: true,
+          config: raceEventsPluginConfig(input),
+        },
         "reply-source-message": {
           enabled: true,
           hooks: {
@@ -1163,6 +1228,17 @@ function outboundMentionAliases(aliases: MentionAliases | undefined): MentionAli
 function latestImageConfig(): OpenClawLatestImageConfig {
   return {
     cachePath: LATEST_IMAGE_CACHE_PATH,
+  };
+}
+
+function raceEventsPluginConfig(input: RenderOpenClawInput): OpenClawRaceEventsPluginConfig {
+  const stateRoot: string = input.workspacePrefix.replace(/\/workspace$/u, "");
+  return {
+    defaultGuildId: input.fleet.rooms[0]?.guildId ?? input.fleet.allowlist.guildIds[0] ?? "unset",
+    discordTokenEnv: firstBot(input.fleet.bots).stacks.openclaw.tokenEnv,
+    mcpServerName: PC_KEIBA_MCP_SERVER,
+    mcpUrl: PC_KEIBA_MCP_URL,
+    oauthStateDb: `${stateRoot}/${PC_KEIBA_OAUTH_DB_NAME}`,
   };
 }
 
